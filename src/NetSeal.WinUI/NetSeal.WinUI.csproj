@@ -21,7 +21,7 @@
     <UseWinUI>true</UseWinUI>
 	
 	<WinUISDKReferences>false</WinUISDKReferences>
-	<WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+	<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 	<WindowsPackageType>None</WindowsPackageType>
 	<WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>true</WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>
 
