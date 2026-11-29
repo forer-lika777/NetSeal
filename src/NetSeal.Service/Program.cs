@@ -49,6 +49,7 @@ builder.Services.AddHostedService(sp => sp.GetRequiredService<Worker>());
 builder.Services.AddHostedService<PipeServer>();
 builder.Services.AddSingleton<ServiceState>();
 builder.Services.AddSingleton<SystemPowerMonitor>();
+builder.Services.AddSingleton<IPowerRegister, PowerRegister>();
 
 var host = builder.Build();
 
