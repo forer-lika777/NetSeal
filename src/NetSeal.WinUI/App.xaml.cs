@@ -81,24 +81,8 @@ public partial class App : Application
         services.AddSingleton<IUiSettings, UiSettings>();
         services.AddSingleton<INetworkAdapterService, NetworkAdapterService>();
 
-#if DEBUG
-        bool mock = false;
-
-        if (mock)
-
-        {
-            MockNetworkStatusManagerService service = new MockNetworkStatusManagerService();
-            services.AddSingleton<ICoreNetworkManager>(service);
-            services.AddSingleton<IRasDialer>(service);
-        }
-        else
-        {
-#endif
-            services.AddSingleton<INetworkStateMonitor, NetworkStateMonitor>();
-            services.AddSingleton<IRasDialer, RasDialer>();
-#if DEBUG
-        }
-#endif
+        services.AddSingleton<INetworkStateMonitor, NetworkStateMonitor>();
+        services.AddSingleton<IRasDialer, RasDialer>();
 
         services.AddSingleton<IUiDispatcher>(sp => new WinUIDispatcher(DispatcherQueue.GetForCurrentThread()));
 
@@ -151,6 +135,8 @@ public partial class App : Application
             {
                 Window.AppWindow.Show(true);
             }
+
+            StrongReferenceMessenger.Default.Send<KeepRefreshingStateMessage>(new KeepRefreshingStateMessage(true));
         }
         else
         {
@@ -161,7 +147,6 @@ public partial class App : Application
             };
 
             StrongReferenceMessenger.Default.Register<ModifyEnableBackground>(MainPage);
-            StrongReferenceMessenger.Default.Send<KeepRefreshingStateMessage>(new KeepRefreshingStateMessage(true));
 
             Window.AppWindow.Closing += CloseWindow;
 

@@ -16,6 +16,7 @@ public class NetworkStateMonitor : INetworkStateMonitor
     private readonly NetworkState cachedState = new(); // 初始状态
     private readonly SemaphoreSlim stateLock = new(1, 1);
     private readonly TimeSpan cooldown = TimeSpan.FromSeconds(3);
+    private DateTime lastReceivedTime = DateTime.MinValue;
     private DateTime lastUpdateTime = DateTime.MinValue;
 
     private bool registered = false;
@@ -42,41 +43,46 @@ public class NetworkStateMonitor : INetworkStateMonitor
         {
             logger.LogDebug("收到网络环境变更事件。");
 
-            ResetCts(ref debounceCts);
+            var cts = ResetCts(ref debounceCts);
+            var token = cts.Token;
 
             var now = DateTime.UtcNow;
-            var gap = now - lastUpdateTime;
-            lastUpdateTime = now;
+            var sinceReceived = now - lastReceivedTime;
+            var sinceUpdated = now - lastUpdateTime;
+            var gap = sinceReceived < sinceUpdated ? sinceReceived : sinceUpdated;
+
+            lastReceivedTime = now;
+
+            if (gap < cooldown)
+            {
+                try
+                {
+                    await Task.Delay(cooldown - gap, token);
+                }
+                catch (OperationCanceledException)
+                {
+                    logger.LogDebug("距离上次检查仍在冷却时间内。此线程已退出。");
+                    return;
+                }
+            }
 
             await stateLock.WaitAsync();
 
             try
             {
-                if (gap < cooldown)
-                {
-
-                    try
-                    {
-                        await Task.Delay(cooldown, debounceCts!.Token);
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        logger.LogDebug("距离上次检查仍在冷却时间内。此线程已退出。");
-                        return;
-                    }
-                }
-
                 logger.LogInformation("收到网络变更事件。正在更新网络状态...");
 
                 await UpdateNetworkConnectionStateAsync(cachedState);
                 await UpdatePppoeConnectionStateAsync(cachedState);
 
-                NetworkStateChanged?.Invoke(sender, EventArgs.Empty);
+                lastUpdateTime = DateTime.UtcNow;
             }
             finally
             {
                 stateLock.Release();
             }
+
+            NetworkStateChanged?.Invoke(sender, EventArgs.Empty);
         }
         catch (Exception ex)
         {
@@ -190,10 +196,13 @@ public class NetworkStateMonitor : INetworkStateMonitor
         }
     }
 
-    private static void ResetCts(ref CancellationTokenSource? cts, CancellationTokenSource? ctsToUse = null)
+    private static CancellationTokenSource ResetCts(ref CancellationTokenSource? field)
     {
-        cts?.Cancel();
-        cts?.Dispose();
-        cts = ctsToUse ?? new CancellationTokenSource();
+        var old = field;
+        var next = new CancellationTokenSource();
+        field = next;
+        old?.Cancel();
+        old?.Dispose();
+        return next;
     }
 }

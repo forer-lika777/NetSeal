@@ -113,16 +113,21 @@ public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshi
             while (true)
             {
                 using var timeoutCts = new CancellationTokenSource(5000);
+
+                if (keepRefreshStateCts is null)
+                    return;
+
+                using var cts = CancellationTokenSource.CreateLinkedTokenSource(timeoutCts.Token, keepRefreshStateCts.Token);
                 try
                 {
-                    await CheckServiceStateAsync(timeoutCts.Token);
+                    await CheckServiceStateAsync(cts.Token);
                 }
                 catch (OperationCanceledException)
                 {
-
+                    
                 }
 
-                await Task.Delay(10000, keepRefreshStateCts?.Token ?? CancellationToken.None);
+                await Task.Delay(10000, keepRefreshStateCts.Token);
             }
         }
         catch (OperationCanceledException)

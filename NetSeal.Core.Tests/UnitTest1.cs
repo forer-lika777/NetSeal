@@ -1,6 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
+using Moq;
+using NetSeal.Core.Models;
 using NetSeal.Core.Services.Network;
 using NetSeal.Core.Services.Ras;
+using NetSeal.Core.Services.SystemPowerRegister;
+using System.Reflection.Metadata;
 
 namespace NetSeal.Core.Tests;
 
@@ -14,7 +18,7 @@ public class UnitTest1
     }
 
     [Fact]
-    public async Task Test1()
+    public async Task PowerModeChangeTest()
     {
         var loggerFactory = LoggerFactory.Create(builder =>
         {
@@ -22,9 +26,54 @@ public class UnitTest1
             builder.SetMinimumLevel(LogLevel.Debug);
         });
 
-        var adapterservice = new NetworkAdapterService();
-        var networkservice = new NetworkService(adapterservice, new RasDialer());
+        var logger = loggerFactory.CreateLogger<SystemPowerMonitor>();
 
-        var networks = await networkservice.GetActiveNetworksAsync();
+        var register = new Mock<IPowerRegister>();
+
+        var monitor = new SystemPowerMonitor(logger, register.Object);
+
+        bool fired = false;
+        void handler(object? s, PowerMode e) => fired = true;
+        monitor.PowerModeChanged += handler;
+
+        register.Raise(r => r.PowerModeChanged += null, register.Object, PowerMode.ModernStandby);
+
+        await Task.Delay(100, TestContext.Current.CancellationToken);
+
+        Assert.True(fired);
+
+        await Task.Delay(2000, TestContext.Current.CancellationToken);
+    }
+
+    [Fact]
+    public async Task PowerModeChangeTest2()
+    {
+        var loggerFactory = LoggerFactory.Create(builder =>
+        {
+            builder.AddXUnit(outputHelper);
+            builder.SetMinimumLevel(LogLevel.Debug);
+        });
+
+        var logger = loggerFactory.CreateLogger<SystemPowerMonitor>();
+
+        var register = new Mock<IPowerRegister>();
+
+        var monitor = new SystemPowerMonitor(logger, register.Object);
+
+        register.Raise(r => r.PowerModeChanged += null, register.Object, PowerMode.ModernStandby);
+
+        await Task.Delay(10000, TestContext.Current.CancellationToken);
+
+        bool fired = false;
+        void handler(object? s, PowerMode e) => fired = true;
+        monitor.PowerModeChanged += handler;
+
+        register.Raise(r => r.PowerModeChanged += null, register.Object, PowerMode.ResumeFromStandby);
+        await Task.Delay(100, TestContext.Current.CancellationToken);
+        register.Raise(r => r.PowerModeChanged += null, register.Object, PowerMode.ModernStandby);
+
+        Assert.False(fired);
+
+        await Task.Delay(2000, TestContext.Current.CancellationToken);
     }
 }

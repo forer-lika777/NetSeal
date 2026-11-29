@@ -41,23 +41,8 @@ builder.Services.AddSingleton<INetworkAdapterService, NetworkAdapterService>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 
-#if DEBUG
-bool mock = false;
-
-if (mock)
-{
-    MockNetworkStatusManagerService service = new MockNetworkStatusManagerService();
-    builder.Services.AddSingleton<ICoreNetworkManager>(service);
-    builder.Services.AddSingleton<IRasDialer>(service);
-}
-else
-{
-#endif
-    builder.Services.AddSingleton<INetworkStateMonitor, NetworkStateMonitor>();
-    builder.Services.AddSingleton<IRasDialer, RasDialer>();
-#if DEBUG
-}
-#endif
+builder.Services.AddSingleton<INetworkStateMonitor, NetworkStateMonitor>();
+builder.Services.AddSingleton<IRasDialer, RasDialer>();
 
 builder.Services.AddSingleton<Worker>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<Worker>());
