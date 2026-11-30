@@ -1,7 +1,11 @@
 ﻿<Project>
   <PropertyGroup>
-    <Version>1.1.5</Version>
-    <AssemblyVersion>1.1.5.0</AssemblyVersion>
-    <FileVersion>1.1.5.0</FileVersion>
+	<MajorVersion>1</MajorVersion>
+	<MinorVersion>1</MinorVersion>
+	<PatchVersion>5</PatchVersion>
+	<BuildNumber Condition="'$(CI_BUILD_NUMBER)' != ''">$(CI_BUILD_NUMBER)</BuildNumber>
+    <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+
+	<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</Version>
   </PropertyGroup>
 </Project>

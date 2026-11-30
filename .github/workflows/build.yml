@@ -3,11 +3,25 @@
 on:
   push:
     branches: [ master ]
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+    env:
+        CI_BUILD_NUMBER: ${{ github.run_number }}
+
+    strategy:
+      matrix:
+        include:
+          - type: SelfContained
+            self_contained: true
+            artifact_name: NetSeal-Setup-SelfContained
+          - type: FrameworkDependent
+            self_contained: false
+            artifact_name: NetSeal-Setup-FrameworkDependent
 
     steps:
     - name: Checkout code
@@ -21,16 +35,34 @@ jobs:
     - name: Restore dependencies
       run: dotnet restore NetSeal.slnx
 
+    - name: Read version
+      id: ver
+      shell: pwsh
+      run: |
+        if ("${{ github.ref_type }}" -eq "tag") {
+          $V = "${{ github.ref_name }}" -replace '^v', ''
+        } else {
+          $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
+          $V = "$base-ci.${{ github.run_number }}"
+        }
+        "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        Write-Host "Resolved version: $V"
+
     - name: Publish Service
       run: >
         dotnet publish src/NetSeal.Service/NetSeal.Service.csproj 
-        -c Release -r win-x64
+        -c Release 
+        -r win-x64
         -o publish/Service
 
     - name: Publish WinUI
       run: >
         dotnet publish src/NetSeal.WinUI/NetSeal.WinUI.csproj 
-        -c Release -r win-x64 -p:Platform=x64
+        -c Release 
+        -r win-x64 
+        -p:Platform=x64
+        -p:SelfContained=${{ matrix.self_contained }} 
+        -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }} 
         -o publish/WinUI
 
     - name: Ensure NetSeal.WinUI.pri exists
@@ -61,10 +93,10 @@ jobs:
 
     - name: Build Installer
       run: |
-        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "src\NetSeal.InnoSetup\scripts.iss"
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} "src\NetSeal.InnoSetup\scripts.iss"
 
     - name: Upload Installer
       uses: actions/upload-artifact@v4
       with:
-        name: NetSeal-Installer
-        path: dist/*.exe
+        name: ${{ steps.ver.outputs.version }}-${{ matrix.artifact_name }}
+        path: dist/NetSeal_Setup_${{ matrix.type }}.exe

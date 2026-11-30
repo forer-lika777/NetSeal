@@ -3,7 +3,9 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
-	
+
+	<SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+
 	<OutputPath>bin\$(Configuration)\</OutputPath>
 	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
@@ -21,7 +23,7 @@
     <UseWinUI>true</UseWinUI>
 	
 	<WinUISDKReferences>false</WinUISDKReferences>
-	<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+	<WebView2UseWinRT>false</WebView2UseWinRT>
 	<WindowsPackageType>None</WindowsPackageType>
 	<WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>true</WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>
 
