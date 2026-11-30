@@ -53,7 +53,7 @@ jobs:
         dotnet publish src/NetSeal.Service/NetSeal.Service.csproj 
         -c Release 
         -r win-x64
-        -o publish/Service
+        -p:PublishDir=${{ github.workspace }}\publish\Service\
 
     - name: Publish WinUI
       run: >
@@ -61,9 +61,9 @@ jobs:
         -c Release 
         -r win-x64 
         -p:Platform=x64
+        -p:PublishDir=${{ github.workspace }}\publish\WinUI\
         # -p:SelfContained=${{ matrix.self_contained }} 
-        # -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }} 
-        -o publish/WinUI
+        # -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }}
 
     - name: Ensure NetSeal.WinUI.pri exists
       shell: pwsh

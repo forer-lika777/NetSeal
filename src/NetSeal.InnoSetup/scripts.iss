@@ -41,7 +41,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; WinUI 主 exe
 Source: "{#PublishDir}WinUI\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 ; WinUI 其余文件
-Source: "{#PublishDir}WinUI\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb"
+Source: "{#PublishDir}WinUI\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb,Microsoft.Windows.AI.*,Microsoft.Web.WebView2.*,Microsoft.Windows.Internal.AI.*,onnxruntime.dll,WebView2Loader.dll,Microsoft.ML.OnnxRuntime.dll,DirectML.dll"
 ; Service（AOT 产物）
 Source: "{#PublishDir}Service\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb"
 
