@@ -44,7 +44,7 @@ The application can only run on Windows 10 (version 1809 and later) or higher.
 
 ## Additional Information
 
-In the Reimu's NetSeal project, approximately 6~8% of the actual executable code is AI-assisted. No Vibe-Coding code is used in this project.
+Reimu's NetSeal project is completely written with Vibe-Coding.
 
 ## See Also
 

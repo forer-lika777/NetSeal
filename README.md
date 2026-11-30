@@ -51,7 +51,7 @@ Reimu's NetSeal 的技术栈
 其他相关信息
 ---
 
-Reimu's NetSeal 项目中，约 6~8％ 的实际可执行代码由 AI 辅助生成。
+Reimu's NetSeal 项目完全使用 Vibe-Coding 创作。
 
 另请参阅
 ---

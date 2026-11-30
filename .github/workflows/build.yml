@@ -13,15 +13,15 @@ jobs:
     env:
         CI_BUILD_NUMBER: ${{ github.run_number }}
 
-    strategy:
-      matrix:
-        include:
-          - type: SelfContained
-            self_contained: true
-            artifact_name: NetSeal-Setup-SelfContained
-          - type: FrameworkDependent
-            self_contained: false
-            artifact_name: NetSeal-Setup-FrameworkDependent
+    # strategy:
+      # matrix:
+      #   include:
+      #     - type: SelfContained
+      #       self_contained: true
+      #       artifact_name: NetSeal-Setup-SelfContained
+      #     - type: FrameworkDependent
+      #       self_contained: false
+      #       artifact_name: NetSeal-Setup-FrameworkDependent
 
     steps:
     - name: Checkout code
@@ -61,8 +61,8 @@ jobs:
         -c Release 
         -r win-x64 
         -p:Platform=x64
-        -p:SelfContained=${{ matrix.self_contained }} 
-        -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }} 
+        # -p:SelfContained=${{ matrix.self_contained }} 
+        # -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }} 
         -o publish/WinUI
 
     - name: Ensure NetSeal.WinUI.pri exists
@@ -98,5 +98,5 @@ jobs:
     - name: Upload Installer
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ steps.ver.outputs.version }}-${{ matrix.artifact_name }}
-        path: dist/NetSeal_Setup_${{ matrix.type }}.exe
+        name: ${{ steps.ver.outputs.version }}
+        path: dist/NetSeal_Setup_.exe
