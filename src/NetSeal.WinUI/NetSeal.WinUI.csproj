@@ -17,8 +17,7 @@
 	<IsTrimmable>true</IsTrimmable>
 	<EnableAotAnalyzer>true</EnableAotAnalyzer>
 
-	<SelfContained>false</SelfContained>
-	<WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+	<SelfContained>true</SelfContained>
 	
     <RootNamespace>NetSeal.WinUI</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>

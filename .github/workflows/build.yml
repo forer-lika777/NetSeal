@@ -13,15 +13,15 @@ jobs:
     env:
         CI_BUILD_NUMBER: ${{ github.run_number }}
 
-    # strategy:
-      # matrix:
-      #   include:
-      #     - type: SelfContained
-      #       self_contained: true
-      #       artifact_name: NetSeal-Setup-SelfContained
-      #     - type: FrameworkDependent
-      #       self_contained: false
-      #       artifact_name: NetSeal-Setup-FrameworkDependent
+    strategy:
+      matrix:
+        include:
+          - type: WindowsSDKSelfContained
+            windows_sdk_self_contained: true
+            artifact_name: NetSeal-Setup-WindowsSDKSelfContained
+          - type: WindowsSDKDependent
+            windows_sdk_self_contained: false
+            artifact_name: NetSeal-Setup-WindowsSDKDependent
 
     steps:
     - name: Checkout code
@@ -62,8 +62,7 @@ jobs:
         -r win-x64 
         -p:Platform=x64
         -p:PublishDir=${{ github.workspace }}\publish\WinUI\
-        # -p:SelfContained=${{ matrix.self_contained }} 
-        # -p:WindowsAppSDKSelfContained=${{ matrix.self_contained }}
+        -p:WindowsAppSDKSelfContained=${{ matrix.windows_sdk_self_contained }}
 
     - name: Ensure NetSeal.WinUI.pri exists
       shell: pwsh
@@ -95,7 +94,7 @@ jobs:
       run: |
         & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" 
         /DAppVersion=${{ steps.ver.outputs.version }} 
-        # /DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }} `
+        /DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }} `
         "src\NetSeal.InnoSetup\scripts.iss"
 
     - name: Upload Installer
