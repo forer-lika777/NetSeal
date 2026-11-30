@@ -93,10 +93,13 @@ jobs:
 
     - name: Build Installer
       run: |
-        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.ver.outputs.version }} "src\NetSeal.InnoSetup\scripts.iss"
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" 
+        /DAppVersion=${{ steps.ver.outputs.version }} 
+        # /DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }} `
+        "src\NetSeal.InnoSetup\scripts.iss"
 
     - name: Upload Installer
       uses: actions/upload-artifact@v4
       with:
         name: ${{ steps.ver.outputs.version }}
-        path: dist/NetSeal_Setup_.exe
+        path: dist/*
