@@ -43,6 +43,7 @@ jobs:
           $V = "${{ github.ref_name }}" -replace '^v', ''
         } else {
           $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
+          $base = $base.Trim()
           $V = "$base-ci.${{ github.run_number }}"
         }
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -91,11 +92,14 @@ jobs:
         Invoke-WebRequest -Uri $url -OutFile "$langDir\ChineseSimplified.isl"
 
     - name: Build Installer
+      shell: pwsh
       run: |
-        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" 
-        /DAppVersion=${{ steps.ver.outputs.version }} 
-        /DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }} `
-        "src\NetSeal.InnoSetup\scripts.iss"
+        $isccArgs = @(
+          "/DAppVersion=${{ steps.ver.outputs.version }}",
+          "/DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }}",
+          "src\NetSeal.InnoSetup\scripts.iss"
+        )
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @isccArgs
 
     - name: Upload Installer
       uses: actions/upload-artifact@v4
