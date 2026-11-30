@@ -10,11 +10,7 @@
 	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 
-	<PublishTrimmed>true</PublishTrimmed>
-	<PublishAot>true</PublishAot>
-	<IsAotCompatible>true</IsAotCompatible>
 	<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-	<IsTrimmable>true</IsTrimmable>
 	<EnableAotAnalyzer>true</EnableAotAnalyzer>
 
 	<SelfContained>true</SelfContained>

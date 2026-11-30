@@ -16,7 +16,6 @@
 	<PublishAot>true</PublishAot>
 	<IsAotCompatible>true</IsAotCompatible>
 	<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-	<IsTrimmable>true</IsTrimmable>
 	<EnableAotAnalyzer>true</EnableAotAnalyzer>
 	<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 

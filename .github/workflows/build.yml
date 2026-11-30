@@ -43,7 +43,7 @@ jobs:
           $V = "${{ github.ref_name }}" -replace '^v', ''
         } else {
           $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
-          $base = $base.Trim()
+          $base = $base.Trim() -replace "`r", "" -replace "`n", ""
           $V = "$base-ci.${{ github.run_number }}"
         }
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -64,6 +64,9 @@ jobs:
         -p:Platform=x64
         -p:PublishDir=${{ github.workspace }}\publish\WinUI\
         -p:WindowsAppSDKSelfContained=${{ matrix.windows_sdk_self_contained }}
+        -p:PublishTrimmed=${{ !matrix.windows_sdk_self_contained }}
+        -p:PublishAOT=${{ !matrix.windows_sdk_self_contained }}
+        -p:IsAotCompatible=${{ !matrix.windows_sdk_self_contained }}
 
     - name: Ensure NetSeal.WinUI.pri exists
       shell: pwsh
@@ -104,5 +107,5 @@ jobs:
     - name: Upload Installer
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ steps.ver.outputs.version }}
+        name: ${{ steps.ver.outputs.version }}-${{ matrix.type }}
         path: dist/*
