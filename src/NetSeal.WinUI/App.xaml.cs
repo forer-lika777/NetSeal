@@ -71,7 +71,7 @@ public partial class App : Application
         services.AddKeyedSingleton<ISettingsStore, RemoteSettingsStore>("service");
 
         var userFolder = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var systemPath = System.IO.Path.Combine(userFolder, "NetSeal", "network_settings.json");
+        var systemPath = System.IO.Path.Combine(userFolder, "NetSeal", "ui_settings.json");
         services.AddKeyedSingleton<ISettingsStore>("client", new LocalSettingsStore(systemPath));
 
         services.AddSingleton<INetworkStateMonitor, NetworkStateMonitor>();
