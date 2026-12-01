@@ -40,8 +40,14 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 ; WinUI 主 exe
 Source: "{#PublishDir}WinUI\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+
 ; WinUI 其余文件
-Source: "{#PublishDir}WinUI\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb,Microsoft.Windows.AI.*,Microsoft.Web.WebView2.*,Microsoft.Windows.Internal.AI.*,onnxruntime.dll,WebView2Loader.dll,Microsoft.ML.OnnxRuntime.dll,DirectML.dll"
+Source: "{#PublishDir}WinUI\*"; DestDir: "{app}"; Flags: ignoreversion; Excludes: "*.pdb,Microsoft.Windows.AI.*,Microsoft.Web.WebView2.*,Microsoft.Windows.Internal.AI.*,Microsoft.Windows.Internal.Vision.*,onnxruntime.dll,WebView2Loader.dll,Microsoft.Windows.Search.*,Microsoft.Asg.SemanticIndex.AiFabric.Compatibility.dll,Microsoft.UI.Designer.dll,Microsoft.Security.Authentication.OAuth.winmd,PerceptiveStreaming.dll,Microsoft.Windows.Workloads.*,workloads.*,Microsoft.Windows.Widgets.*,Microsoft.Windows.VisionInternal.winmd,Microsoft.Windows.Vision.winmd,Microsoft.Windows.PushNotifications.winmd,Microsoft.Windows.Internal.ImageCreation.winmd,Microsoft.Windows.ImageCreationInternal.winmd,Microsoft.Windows.BadgeNotifications.winmd,PushNotificationsLongRunningTask.ProxyStub.dll,Microsoft.ML.OnnxRuntime.dll,DirectML.dll,NPUDetect.dll,"
+Source: "{#PublishDir}WinUI\Assets\*"; DestDir: "{app}\Assets"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishDir}WinUI\en-us\*"; DestDir: "{app}\en-us"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishDir}WinUI\zh-CN\*"; DestDir: "{app}\zh-CN"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishDir}WinUI\Microsoft.UI.Xaml\*"; DestDir: "{app}\Microsoft.UI.Xaml"; Flags: ignoreversion recursesubdirs createallsubdirs
+
 ; Service（AOT 产物）
 Source: "{#PublishDir}Service\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb"
 

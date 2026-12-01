@@ -7,5 +7,6 @@
     <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
 
 	<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</Version>
+	<VersionPrefix>$(MajorVersion).$(MinorVersion).$(PatchVersion)</VersionPrefix>
   </PropertyGroup>
 </Project>
