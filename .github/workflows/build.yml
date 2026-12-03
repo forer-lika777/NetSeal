@@ -42,14 +42,8 @@ jobs:
         if ("${{ github.ref_type }}" -eq "tag") {
           $V = "${{ github.ref_name }}" -replace '^v', ''
         } else {
-          $propsPath = "src/Directory.Build.props"
-          [xml]$props = Get-Content -Path $propsPath
-            
-          $node = $props.SelectSingleNode("//VersionPrefix")
-          if (-not $node) { $node = $props.SelectSingleNode("//Version") }
-            
-          $base = $node.InnerText
-
+          $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
+          $base = $base.Trim() -replace "`r", "" -replace "`n", ""
           $V = "$base-build.${{ github.run_number }}"
         }
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
