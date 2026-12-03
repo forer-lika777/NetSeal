@@ -4,41 +4,36 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 
-	<SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+	  <Platforms>x64</Platforms>
+	  <PlatformTarget>x64</PlatformTarget>
+	  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
 
-	<OutputPath>bin\$(Configuration)\</OutputPath>
-	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		<RootNamespace>NetSeal.WinUI</RootNamespace>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<PublishProfile>win-$(Platform).pubxml</PublishProfile>
 
-	<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-	<EnableAotAnalyzer>true</EnableAotAnalyzer>
+		<OutputPath>bin\$(Configuration)\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		
+		<UseWinUI>true</UseWinUI>
+		<WinUISDKReferences>false</WinUISDKReferences>
+		<WebView2UseWinRT>false</WebView2UseWinRT>
+		<EnableMsixTooling>false</EnableMsixTooling>
+		<WindowsPackageType>None</WindowsPackageType>
+		<WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>true</WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>
 
-	<PublishTrimmed>true</PublishTrimmed>
-	<PublishAOT>true</PublishAOT>
-	<IsAotCompatible>true</IsAotCompatible>
+		<PublishAOT>true</PublishAOT>
+		<SelfContained>true</SelfContained>
+		<PublishTrimmed>true</PublishTrimmed>
+		<IsAotCompatible>true</IsAotCompatible>
+		<EnableAotAnalyzer>true</EnableAotAnalyzer>
+		<VerifyReferenceAotCompatibility>false</VerifyReferenceAotCompatibility>
+
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
 	
-	<SelfContained>true</SelfContained>
-	<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-	  
-    <RootNamespace>NetSeal.WinUI</RootNamespace>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
-    <UseWinUI>true</UseWinUI>
-	
-	<WinUISDKReferences>false</WinUISDKReferences>
-	<WebView2UseWinRT>false</WebView2UseWinRT>
-	<WindowsPackageType>None</WindowsPackageType>
-	<WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>true</WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>
-
-	<EnableMsixTooling>false</EnableMsixTooling>
-	<Nullable>enable</Nullable>
-
-	<NoWarn>MSB3277</NoWarn>
-	  
-	<Platforms>x64</Platforms>
-	<PlatformTarget>x64</PlatformTarget>
-	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
-  </PropertyGroup>
   <ItemGroup>
     <None Remove="Assets\icon.ico" />
     <None Remove="Controls\CredentialsEnterView.xaml" />
@@ -136,6 +131,11 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
+	<ItemGroup>
+		<Page Update="Controls\CredentialsEnterView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
   <PropertyGroup Label="Globals">
     <WebView2EnableCsWinRTProjection>False</WebView2EnableCsWinRTProjection>
   </PropertyGroup>
@@ -153,15 +153,9 @@
   <PropertyGroup>
     <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>Assets\reimu1.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\NetSeal.Core\NetSeal.Core.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Controls\CredentialsEnterView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
 </Project>

@@ -1,33 +1,34 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 
-	<OutputPath>bin\$(Configuration)\</OutputPath>
-	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-	  
-    <ImplicitUsings>enable</ImplicitUsings>
+		<Platforms>x64</Platforms>
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		
+		<OutputPath>bin\$(Configuration)\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<PublishAot>true</PublishAot>
+		<IsTrimmable>true</IsTrimmable>
+		<PublishTrimmed>true</PublishTrimmed>
+		<IsAotCompatible>true</IsAotCompatible>
+		<EnableAotAnalyzer>true</EnableAotAnalyzer>
+		<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
+
+		<CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
+		<CsWin32PlatformTarget>x64</CsWin32PlatformTarget>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		<DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		
     <Nullable>enable</Nullable>
-	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	
-	<CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
-	<CsWin32PlatformTarget>x64</CsWin32PlatformTarget>
-	<DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
-	<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-
-	<PublishTrimmed>true</PublishTrimmed>
-	<PublishAot>true</PublishAot>
-	<IsAotCompatible>true</IsAotCompatible>
-	<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-	<IsTrimmable>true</IsTrimmable>
-	<EnableAotAnalyzer>true</EnableAotAnalyzer>
-
-	<Platforms>x64</Platforms>
-	<PlatformTarget>x64</PlatformTarget>
-	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
-
+	
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
@@ -39,5 +40,4 @@
     <PackageReference Include="System.Diagnostics.EventLog" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
   </ItemGroup>
-
 </Project>

@@ -1,29 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
-
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
-	<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+	  <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 
-	<OutputPath>bin\$(Configuration)\</OutputPath>
-	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-	  
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>dotnet-NetSeal.Service-37895c60-5f5f-4406-a403-d254adeeae2c</UserSecretsId>
-	  
-	<PublishTrimmed>true</PublishTrimmed>
-	<PublishAot>true</PublishAot>
-	<IsAotCompatible>true</IsAotCompatible>
-	<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-	<EnableAotAnalyzer>true</EnableAotAnalyzer>
-	<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+		<Platforms>x64</Platforms>
+		<PlatformTarget>x64</PlatformTarget>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		
+	  <OutputPath>bin\$(Configuration)\</OutputPath>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 
-	<Platforms>x64</Platforms>
-	<PlatformTarget>x64</PlatformTarget>
-	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
-  </PropertyGroup>
+		<UserSecretsId>dotnet-NetSeal.Service-37895c60-5f5f-4406-a403-d254adeeae2c</UserSecretsId>
 
+		<PublishAot>true</PublishAot>
+		<PublishTrimmed>true</PublishTrimmed>
+		<IsAotCompatible>true</IsAotCompatible>
+		<EnableAotAnalyzer>true</EnableAotAnalyzer>
+		<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
+		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+	
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.0" />
