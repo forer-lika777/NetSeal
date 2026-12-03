@@ -3,17 +3,14 @@
 		<MajorVersion>1</MajorVersion>
 		<MinorVersion>1</MinorVersion>
 		<PatchVersion>5</PatchVersion>
-		<BuildNumber Condition="'$(CI_BUILD_NUMBER)' != ''">$(CI_BUILD_NUMBER)</BuildNumber>
-		<BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
 
 		<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion)</Version>
-		<VersionPrefix>$(MajorVersion).$(MinorVersion).$(PatchVersion)</VersionPrefix>
+		<VersionPrefix>$(Version)</VersionPrefix>
 
-		<InformationalVersion Condition="'$(BuildNumber)' != 0">$(Version)-previewbuild.$(BuildNumber)</InformationalVersion>
-		<InformationalVersion Condition="'$(BuildNumber)' == 0">$(Version)</InformationalVersion>
+		<InformationalVersion Condition="'$(InformationalVersion)' == ''">$(Version)</InformationalVersion>
 
-		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</FileVersion>
-		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</AssemblyVersion>
+		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion)</FileVersion>
+		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion)</AssemblyVersion>
 
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>

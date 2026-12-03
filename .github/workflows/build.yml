@@ -10,22 +10,22 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-    env:
-        CI_BUILD_NUMBER: ${{ github.run_number }}
-
+    
     strategy:
       matrix:
         include:
           - type: WindowsSDKSelfContained
             windows_sdk_self_contained: true
-            artifact_name: NetSeal-Setup-WindowsSDKSelfContained
           - type: WindowsSDKDependent
             windows_sdk_self_contained: false
-            artifact_name: NetSeal-Setup-WindowsSDKDependent
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v6
+
+    - name: Setup environment
+      if: github.ref_type == 'tag'
+      run: echo "CI_BUILD_NUMBER=${{ github.run_number }}" >> $env:GITHUB_ENV
 
     - name: Setup .NET 10
       uses: actions/setup-dotnet@v4
@@ -39,15 +39,19 @@ jobs:
       id: ver
       shell: pwsh
       run: |
+        $fullSha = "${{ github.sha }}"
+        $shortSha = $fullSha.Substring(0, 7)
+
         if ("${{ github.ref_type }}" -eq "tag") {
           $V = "${{ github.ref_name }}" -replace '^v', ''
         } else {
           $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
           $base = $base.Trim() -replace "`r", "" -replace "`n", ""
-          $V = "$base-build.${{ github.run_number }}"
+          $V = "$base+build.$shortSha"
         }
+
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-        Write-Host "Resolved version: $V"
+        "short_sha=$shortSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
     - name: Publish Service
       run: >
@@ -55,6 +59,8 @@ jobs:
         -c Release 
         -r win-x64
         -p:PublishDir=${{ github.workspace }}\publish\Service\
+        -p:SourceRevisionId=${{ github.sha }}
+        -p:InformationalVersion="${{ steps.ver.outputs.version }}"
 
     - name: Publish WinUI
       run: >
@@ -64,6 +70,8 @@ jobs:
         -p:Platform=x64
         -p:PublishDir=${{ github.workspace }}\publish\WinUI\
         -p:WindowsAppSDKSelfContained=${{ matrix.windows_sdk_self_contained }}
+        -p:SourceRevisionId=${{ github.sha }}
+        -p:InformationalVersion="${{ steps.ver.outputs.version }}"
 
     - name: Ensure NetSeal.WinUI.pri exists
       shell: pwsh
@@ -106,3 +114,12 @@ jobs:
       with:
         name: ${{ steps.ver.outputs.version }}-${{ matrix.type }}
         path: dist/*
+
+    - name: Create GitHub Release
+      if: github.ref_type == 'tag'
+      uses: softprops/action-gh-release@v2
+      with:
+        files: dist/*
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
