@@ -35,7 +35,7 @@ public partial class SettingsPageModel : ObservableObject
     public string AppVersion { get; } = GetVersion();
 
     private static string GetVersion() => 
-        typeof(SettingsPageModel).Assembly.GetName().Version?.ToString() ?? "Unknown version";
+        typeof(SettingsPageModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "Unknown version";
 
     [ObservableProperty]
     public partial int SelectedLightDarkModeIndex { get; set; } = 0;
