@@ -10,10 +10,8 @@
 		
 		<InformationalVersion Condition="'$(BuildNumber)' != 0">$(Version)-previewbuild.$(BuildNumber)</InformationalVersion>
 		<InformationalVersion Condition="'$(BuildNumber)' == 0">$(Version)</InformationalVersion>
-		
-		<VersionBuildNumber>$([System.DateTime]::Now.ToString("yyMMdd"))</VersionBuildNumber>
 
-		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(VersionBuildNumber)</FileVersion>
-		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(VersionBuildNumber)</AssemblyVersion>
+		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</FileVersion>
+		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</AssemblyVersion>
   </PropertyGroup>
 </Project>
