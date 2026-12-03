@@ -7,7 +7,8 @@
 		<BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
 
 		<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion)</Version>
-		
+		<VersionPrefix>$(MajorVersion).$(MinorVersion).$(PatchVersion)</VersionPrefix>
+
 		<InformationalVersion Condition="'$(BuildNumber)' != 0">$(Version)-previewbuild.$(BuildNumber)</InformationalVersion>
 		<InformationalVersion Condition="'$(BuildNumber)' == 0">$(Version)</InformationalVersion>
 

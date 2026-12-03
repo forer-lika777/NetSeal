@@ -25,7 +25,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
 
     - name: Setup .NET 10
       uses: actions/setup-dotnet@v4
@@ -42,8 +42,14 @@ jobs:
         if ("${{ github.ref_type }}" -eq "tag") {
           $V = "${{ github.ref_name }}" -replace '^v', ''
         } else {
-          $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
-          $base = $base.Trim() -replace "`r", "" -replace "`n", ""
+          $propsPath = "src/Directory.Build.props"
+          [xml]$props = Get-Content -Path $propsPath
+            
+          $node = $props.SelectSingleNode("//VersionPrefix")
+          if (-not $node) { $node = $props.SelectSingleNode("//Version") }
+            
+          $base = $node.InnerText
+
           $V = "$base-build.${{ github.run_number }}"
         }
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -70,7 +76,7 @@ jobs:
       run: |
         $priFile = "publish/WinUI/NetSeal.WinUI.pri"
         if (-not (Test-Path $priFile)) {
-          Write-Host "::warning::NetSeal.WinUI.pri missing in publish, searching obj folder..."
+          Write-Host "NetSeal.WinUI.pri missing in publish (As expected), searching bin folder..."
           $found = Get-ChildItem -Path "src/NetSeal.WinUI/bin/Release" -Filter "NetSeal.WinUI.pri" -Recurse | Select-Object -First 1
           if ($found) {
             Copy-Item $found.FullName -Destination $priFile
