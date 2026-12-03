@@ -143,7 +143,7 @@
                                         IsEnabled="{x:Bind ViewModel.CanModifyCredentials, Mode=OneWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="管理拨号网络拨号网络" Description="选择连接或断开拨号网络" ContentAlignment="Right">
+                        <controls:SettingsCard Header="管理拨号网络" Description="选择连接或断开拨号网络" ContentAlignment="Right">
                             <StackPanel Orientation="Horizontal" Spacing="16" Margin="8" HorizontalAlignment="Right">
                                 <ProgressRing Height="20" Width="20" IsIndeterminate="True" IsActive="{x:Bind ViewModel.IsConnectingOrDisconnecting, Mode=OneWay}"/>
                                 <Button x:Name="ConnectButton" Content="连接" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.ConnectCommand}"/>
