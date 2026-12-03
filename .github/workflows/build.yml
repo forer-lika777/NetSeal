@@ -44,7 +44,7 @@ jobs:
         } else {
           $base = dotnet msbuild src/NetSeal.WinUI/NetSeal.WinUI.csproj -getProperty:VersionPrefix
           $base = $base.Trim() -replace "`r", "" -replace "`n", ""
-          $V = "$base-ci.${{ github.run_number }}"
+          $V = "$base-build.${{ github.run_number }}"
         }
         "version=$V" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         Write-Host "Resolved version: $V"
@@ -96,7 +96,7 @@ jobs:
       run: |
         $isccArgs = @(
           "/DAppVersion=${{ steps.ver.outputs.version }}",
-          "/DOutputBaseFilename=NetSeal_Setup_${{ matrix.type }}",
+          "/DOutputBaseFilename=NetSeal-Setup-${{ steps.ver.outputs.version }}-${{ matrix.type }}",
           "src\NetSeal.InnoSetup\scripts.iss"
         )
         & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @isccArgs

@@ -1,12 +1,19 @@
 ﻿<Project>
   <PropertyGroup>
-	<MajorVersion>1</MajorVersion>
-	<MinorVersion>1</MinorVersion>
-	<PatchVersion>5</PatchVersion>
-	<BuildNumber Condition="'$(CI_BUILD_NUMBER)' != ''">$(CI_BUILD_NUMBER)</BuildNumber>
-    <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+		<MajorVersion>1</MajorVersion>
+		<MinorVersion>1</MinorVersion>
+		<PatchVersion>5</PatchVersion>
+		<BuildNumber Condition="'$(CI_BUILD_NUMBER)' != ''">$(CI_BUILD_NUMBER)</BuildNumber>
+		<BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
 
-	<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(BuildNumber)</Version>
-	<VersionPrefix>$(MajorVersion).$(MinorVersion).$(PatchVersion)</VersionPrefix>
+		<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion)</Version>
+		
+		<InformationalVersion Condition="'$(BuildNumber)' != 0">$(Version)-previewbuild.$(BuildNumber)</InformationalVersion>
+		<InformationalVersion Condition="'$(BuildNumber)' == 0">$(Version)</InformationalVersion>
+		
+		<VersionBuildNumber>$([System.DateTime]::Now.ToString("yyMMdd"))</VersionBuildNumber>
+
+		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(VersionBuildNumber)</FileVersion>
+		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion).$(VersionBuildNumber)</AssemblyVersion>
   </PropertyGroup>
 </Project>

@@ -6,7 +6,6 @@
 #define PublishDir RepoRoot + "publish\"
 
 #define MyAppName "Reimu's NetSeal"
-#define MyAppVersion GetVersionNumbersString(PublishDir + "WinUI\NetSeal.WinUI.exe")
 #define MyAppPublisher "forer4433"
 #define MyAppExeName "NetSeal.WinUI.exe"
 
@@ -16,7 +15,7 @@
 [Setup]
 AppId=B648C87A-053F-4855-B033-EF2F321394F8
 AppName={#MyAppName}
-AppVersion={#MyAppVersion}
+AppVersion={#AppVersion}
 AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
@@ -26,7 +25,7 @@ DisableProgramGroupPage=yes
 LicenseFile={#RepoRoot}LICENSE
 PrivilegesRequired=admin
 OutputDir={#RepoRoot}dist
-OutputBaseFilename=NetSeal_Setup
+OutputBaseFilename={#OutputBaseFilename}
 SolidCompression=yes
 WizardStyle=modern windows11
 
