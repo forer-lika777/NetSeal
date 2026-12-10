@@ -289,10 +289,6 @@ public class PipeServer : BackgroundService
             logger.LogInformation("自动连接策略已更新，通知 Worker");
             await worker.UpdateAutoConnectPolicyAsync();
         }
-        else if (request.Name == appSettings.RasCredentials.Name)
-        {
-            logger.LogInformation("RAS 凭据已更新，通知 Worker");
-        }
         else if (request.Name == appSettings.SelectedNetwork.Name)
         {
             logger.LogInformation("已选网络已更新，通知 Worker");
