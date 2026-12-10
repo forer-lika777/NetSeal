@@ -138,7 +138,7 @@
                             </TransitionCollection>
                         </win:StackPanel.ChildrenTransitions>
 
-                        <controls:SettingsCard Header="更改网络认证凭据" Description="修改您提供给运营商进行网络认证的用户名和密码">
+                        <controls:SettingsCard Header="更改网络认证凭据" Description="修改您提供给网络运营商进行网络认证的用户名和密码">
                             <Button x:Name="ChangeCredentialsButton" Content="更改凭据" Click="ChangeCredentialsButton_Click"
                                         IsEnabled="{x:Bind ViewModel.CanModifyCredentials, Mode=OneWay}" />
                         </controls:SettingsCard>
@@ -151,11 +151,11 @@
                             </StackPanel>
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="启动时自动连接拨号网络" Description="网络可用时由后台服务自动为你连接拨号网络">
+                        <controls:SettingsCard Header="启动时自动连接拨号网络" Description="系统启动时自动为您连接拨号网络">
                             <ToggleSwitch IsOn="{x:Bind ViewModel.AutoConnectOnStartup, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.CanModifyAutoConnectOnStartup, Mode=OneWay}"/>
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard Header="唤醒后重新连接" Description="系统从睡眠恢复后立即通过后台服务重新拨号">
+                        <controls:SettingsCard Header="唤醒后重新连接" Description="系统从睡眠中唤醒时自动为您连接拨号网络">
                             <ToggleSwitch IsOn="{x:Bind ViewModel.ReconnectOnWake, Mode=TwoWay}" IsEnabled="{x:Bind ViewModel.CanModifyReconnectOnWake, Mode=OneWay}"/>
                         </controls:SettingsCard>
 
