@@ -76,4 +76,14 @@ public class UnitTest1
 
         await Task.Delay(2000, TestContext.Current.CancellationToken);
     }
+
+    [Fact]
+    public async Task RasDialTest()
+    {
+        var dialer = new RasDialer();
+
+        await dialer.RasConnectAsync(
+            @"C:\ProgramData\Microsoft\Network\Connections\Pbk\rasphone.pbk", 
+            RasEntryName.NetSealServiceEntryName, "", "", TestContext.Current.CancellationToken);
+    }
 }

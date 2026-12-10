@@ -7,5 +7,4 @@ public interface INetworkSettings
     public IKeyItem<NetworkItem?> SelectedNetwork { get; }
     public IKeyItem<AutoConnectPolicy> AutoConnectPolicy { get; }
     public IKeyItem<bool> HasRasCredentials { get; }
-    public IKeyItem<RasCredentials?> RasCredentials { get; }
 }

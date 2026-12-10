@@ -29,7 +29,7 @@ public class Worker : BackgroundService
     private readonly Lock lockObject = new();
 
     private AutoConnectPolicy autoConnect = new();
-    private RasCredentials? rasCredentials = null;
+    //private RasCredentials? rasCredentials = null;
     private NetworkItem? selectedNetwork = null;
 
     private bool serviceJustStarted = true;
@@ -100,7 +100,6 @@ public class Worker : BackgroundService
 
         logger.LogInformation("正在加载相关配置...");
         autoConnect = await settings.AutoConnectPolicy.GetValueAsync(stoppingToken).ConfigureAwait(false);
-        rasCredentials = await settings.RasCredentials.GetValueAsync(stoppingToken).ConfigureAwait(false);
         selectedNetwork = await settings.SelectedNetwork.GetValueAsync(stoppingToken).ConfigureAwait(false);
 
         EnsurePhonebookExists(phoneBookPath);
@@ -136,16 +135,17 @@ public class Worker : BackgroundService
                 {
                     try
                     {
-                        if (rasCredentials is null)
-                            throw new CredentialsInvalidError("当前还未配置凭据设置。");
+                        bool hasCredentials = await settings.HasRasCredentials.GetValueAsync(stoppingToken).ConfigureAwait(false);
+                        if (!hasCredentials)
+                            throw new CredentialsInvalidError("当前还未配置条目凭据。");
 
                         logger.LogInformation("正在执行拨号连接操作...");
 
                         await rasDialer.RasConnectAsync(
                             phoneBookPath,
                             RasEntryName.NetSealServiceEntryName,
-                            rasCredentials.Username,
-                            rasCredentials.Password,
+                            "",
+                            "",
                             stoppingToken);
 
                         SetPoll(true, false);
@@ -459,15 +459,16 @@ public class Worker : BackgroundService
         }
     }
 
-    public async Task UpdateRasCredentrialsAsync()
+    public async Task UpdateRasCredentrialsAsync(RasCredentials credential)
     {
+        logger.LogInformation("正在更新凭据...");
+
+        if (string.IsNullOrWhiteSpace(credential.Username) || string.IsNullOrWhiteSpace(credential.Password))
+            throw new InvalidOperationException("凭据的用户名或密码不能为空。");
+
+        await rasDialer.RasSetCredentialsAsync(phoneBookPath, RasEntryName.NetSealServiceEntryName, credential.Username, credential.Password);
+
         await settings.HasRasCredentials.SetValueAsync(true);
-        var newCredentials = await settings.RasCredentials.GetValueAsync();
-        lock (lockObject)
-        {
-            logger.LogInformation("正在更新凭据...");
-            rasCredentials = newCredentials;
-        }
 
         serviceState.TriggerReload();
     }
@@ -527,10 +528,4 @@ public class Worker : BackgroundService
             logger.LogError(ex, "写入文件时失败。");
         }
     }
-}
-
-public class CredentialsInvalidError : Exception
-{
-    public CredentialsInvalidError() : base() { }
-    public CredentialsInvalidError(string message) : base(message) { }
 }

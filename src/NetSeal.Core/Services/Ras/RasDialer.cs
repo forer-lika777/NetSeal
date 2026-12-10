@@ -24,18 +24,27 @@ public partial class RasDialer : IRasDialer
     /// <exception cref="Win32Exception"></exception>
     private static unsafe void Connect(string? phoneBook, string entryName, string userName, string password, out IntPtr handle)
     {
-        var p = new RASDIALPARAMSW
+        var parameters = new RASDIALPARAMSW
         {
             dwSize = (uint)sizeof(RASDIALPARAMSW),
             szEntryName = entryName,
             szPhoneNumber = "",
             szCallbackNumber = "",
-            szUserName = userName,
-            szPassword = password,
             szDomain = "",
         };
 
-        uint ret = PInvoke.RasDial(null, phoneBook, in p, 0, null, out var conn);
+        PInvoke.RasGetEntryDialParams(phoneBook, ref parameters, out BOOL hasPassword);
+
+        if (!hasPassword)
+        {
+            if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(password))
+                throw new CredentialsInvalidError("当前还未为条目设置凭据。");
+
+            parameters.szUserName = userName;
+            parameters.szPassword = password;
+        }
+
+        uint ret = PInvoke.RasDial(null, phoneBook, in parameters, 0, null, out var conn);
         handle = conn;
         if (ret != (uint)WIN32_ERROR.ERROR_SUCCESS)
         {
@@ -354,4 +363,10 @@ public partial class RasDialer : IRasDialer
     {
         return currentConnectionHandle == connection.Handle;
     }
+}
+
+public class CredentialsInvalidError : Exception
+{
+    public CredentialsInvalidError() : base() { }
+    public CredentialsInvalidError(string message) : base(message) { }
 }

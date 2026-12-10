@@ -1,6 +1,7 @@
 ﻿RasValidateEntryName
 RasSetEntryProperties
 RasGetEntryProperties
+RasGetEntryDialParams
 RasDeleteEntry
 RasSetCredentials
 RasEnumEntries

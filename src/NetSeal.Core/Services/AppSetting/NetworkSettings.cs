@@ -19,9 +19,4 @@ public class NetworkSettings([FromKeyedServices("service")] ISettingsStore setti
     /// 是否配置了凭据。
     /// </summary>
     public IKeyItem<bool> HasRasCredentials { get; } = new KeyItem<bool>(settingsStore, nameof(HasRasCredentials), false);
-
-    /// <summary>
-    /// 登录凭据。
-    /// </summary>
-    public IKeyItem<RasCredentials?> RasCredentials { get; } = new SecureKeyItem<RasCredentials?>(settingsStore, nameof(RasCredentials), null, RasCredentialsJsonContext.Default);
 }

@@ -3,7 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using NetSeal.Core.Models;
 using NetSeal.Core.Services.AppSetting;
+using NetSeal.Core.Services.Pipe;
 using System;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace NetSeal.WinUI.ViewModels;
@@ -105,7 +107,13 @@ public partial class CredentialsEnterViewModel : ObservableObject
                 throw new ArgumentException("账户名或密码不能为空。");
 
             var credentials = new RasCredentials(Username, Password);
-            await settings.RasCredentials.SetValueAsync(credentials);
+            var request = new IpcRequest
+            {
+                Cmd = IpcCommands.UpdateCredentials,
+                Value = JsonSerializer.Serialize(credentials, RasCredentialsJsonContext.Default.RasCredentials)
+            };
+
+            await PipeClient.SendCommandAsync(JsonSerializer.Serialize(request, IpcRequestJsonContext.Default.IpcRequest));
 
             StrongReferenceMessenger.Default.Send<ModifyCredentialsMessage>(new ModifyCredentialsMessage(true));
         }

@@ -235,6 +235,9 @@ public class PipeServer : BackgroundService
                 case IpcCommands.SetAppSettingsKeyValue:
                     return await HandleSetAsync(request, ct);
 
+                case IpcCommands.UpdateCredentials:
+                    return await HandelUpdateCredentialsAsync(request, ct);
+
                 case IpcCommands.RasConnect:
                     return await HandleConnectRequestAsync(ct);
 
@@ -288,8 +291,7 @@ public class PipeServer : BackgroundService
         }
         else if (request.Name == appSettings.RasCredentials.Name)
         {
-            logger.LogInformation("RAS 凭证已更新，通知 Worker");
-            await worker.UpdateRasCredentrialsAsync();
+            logger.LogInformation("RAS 凭据已更新，通知 Worker");
         }
         else if (request.Name == appSettings.SelectedNetwork.Name)
         {
@@ -300,13 +302,45 @@ public class PipeServer : BackgroundService
         return IpcResponse.SerializeOk();
     }
 
+    private async Task<string> HandelUpdateCredentialsAsync(IpcRequest request, CancellationToken ct)
+    {
+        try
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(request.Value))
+                    return IpcResponse.SerializeFail("请求格式不正确。必须包含 Value。");
+
+                RasCredentials credential = JsonSerializer.Deserialize(request.Value, RasCredentialsJsonContext.Default.RasCredentials) 
+                    ?? throw new JsonException("解析到的对象是 null");
+
+                await worker.UpdateRasCredentrialsAsync(credential);
+
+                return IpcResponse.SerializeOk();
+            }
+            catch (JsonException ex)
+            {
+                logger.LogError(ex, "更新凭据时发生异常。无法反序列化值。");
+                return IpcResponse.SerializeFail($"无法反序列化值：{ex}");
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "更新凭据时发生异常");
+            return IpcResponse.SerializeFail($"处理更新凭据失败: {ex.Message}");
+        }
+    }
+
     private async Task<string> HandleConnectRequestAsync(CancellationToken ct)
     {
         try
         {
             logger.LogInformation("收到用户连接请求");
             var response = await worker.ConnectRequest(ct).ConfigureAwait(false);
-            logger.LogInformation("连接请求完成，结果: Success={Success}", response.Success);
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("连接请求完成，结果: Success={Success}", response.Success);
+
             return IpcResponse.SerializeOk();
         }
         catch (Exception ex)
