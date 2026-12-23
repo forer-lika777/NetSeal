@@ -2,5 +2,5 @@
 
 public static class RasEntryName
 {
-    public const string NetSealServiceEntryName = "Reimu's NetSeal Service";
+    public const string NetSealServiceEntryName = "Reimus_NetSeal_Service";
 }
