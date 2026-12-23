@@ -138,6 +138,7 @@ public class NetworkStateMonitor : INetworkStateMonitor
         if (registered)
         {
             logger.LogInformation("已取消注册网络变更事件。");
+            debounceCts?.Cancel();
             NetworkChange.NetworkAddressChanged -= NetworkChange_NetworkAddressChanged;
             registered = false;
         }
