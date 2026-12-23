@@ -10,7 +10,7 @@
 
     <Grid>
         <Grid x:Name="BackgroundImage">
-            <ParallaxView Source="{Binding ElementName=MainFrame, Path=Content}" Opacity="0.5" VerticalShift="200" MaxVerticalShiftRatio="0.2">
+            <ParallaxView Source="{Binding ElementName=MainFrame, Path=Content}" Opacity="0.5" VerticalShift="300" MaxVerticalShiftRatio="0.2">
                 <Image Source="/Assets/background.jpg" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Image.Transitions>
                         <TransitionCollection>

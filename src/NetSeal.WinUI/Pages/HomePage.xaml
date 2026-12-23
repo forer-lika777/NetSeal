@@ -22,25 +22,25 @@
                 <ScrollViewer HorizontalScrollBarVisibility="Auto">
                     <StackPanel Orientation="Horizontal" Spacing="24" Padding="0, 12">
                         <Button x:Name="GoToStatusPageButton" Height="180" Width="180" Click="GoToStatusPageButton_Click">
-                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                            <StackPanel Spacing="16">
                                 <FontIcon Glyph="&#xE839;" FontSize="28"/>
                                 <TextBlock Text="网络状态管理"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="ModifyCredentialsButton" Height="180" Width="180" Click="ModifyCredentialsButton_Click">
-                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                            <StackPanel Spacing="16">
                                 <FontIcon Glyph="&#xE8D7;" FontSize="28"/>
                                 <TextBlock Text="更改认证凭据"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="OpenLogFolderButton" Height="180" Width="180" Click="OpenLogFolderButton_Click">
-                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                            <StackPanel Spacing="16">
                                 <FontIcon Glyph="&#xE838;" FontSize="28"/>
                                 <TextBlock Text="打开日志文件夹"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="OpenProjectDocumentButton" Height="180" Width="180" Click="OpenProjectDocumentButton_Click">
-                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                            <StackPanel Spacing="16">
                                 <FontIcon Glyph="&#xF000;" FontSize="28"/>
                                 <TextBlock Text="项目文档"/>
                             </StackPanel>
