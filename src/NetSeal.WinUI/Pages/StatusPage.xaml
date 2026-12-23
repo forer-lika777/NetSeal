@@ -84,13 +84,18 @@
                                     <Run Text="{x:Bind ViewModel.ActivePppoeConnectionEntryName}" FontFamily="Microsoft YaHei UI"/>
                             </TextBlock>
                             <Button Content="重置连接" Style="{StaticResource AccentButtonStyle}" 
-                                        Command="{x:Bind ViewModel.ResetRasConnectionCommand}"/>
+                                    Command="{x:Bind ViewModel.ResetRasConnectionCommand}"/>
                         </StackPanel>
                     </InfoBar>
 
                     <InfoBar Visibility="{x:Bind ViewModel.HasRasCredentials, Converter={StaticResource BoolToReversedVisibilityConverter}, Mode=OneWay}"
                              IsOpen="{x:Bind ViewModel.HasRasCredentials, Converter={StaticResource ReversedBoolConverter}, Mode=OneWay}" Severity="Warning" IsClosable="False"
                              Title="凭据未设置" Message="在执行操作前，您必须先设置拨号连接的凭据。"/>
+
+                    <InfoBar x:Name="ClientPromptInfoBar" IsOpen="True" Title="提示" Visibility="{Binding ElementName=ClientPromptInfoBar, Path=IsOpen}">
+                        <TextBlock TextWrapping="Wrap" Margin="0, 0, 16, 16" 
+                                   Text="NetSeal 的客户端与服务端进程分离。服务端是常驻后台程序，从任务栏托盘退出客户端不会影响服务端运行。请通过状态管理页面调整服务端行为。"/>
+                    </InfoBar>
 
                     <StackPanel Spacing="16">
                         <StackPanel Orientation="Horizontal" Spacing="2">

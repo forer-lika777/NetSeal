@@ -10,7 +10,7 @@
 
     <Grid>
         <ScrollViewer Grid.Row="1" Padding="0, 64, 0, 0">
-            <StackPanel Spacing="48" Padding="48, 0, 24, 64">
+            <StackPanel Spacing="16" Padding="48, 0, 24, 64">
                 <Grid>
                     <StackPanel Spacing="24">
                         <TextBlock Text="Reimu's NetSeal" FontWeight="SemiBold" FontSize="36" />
@@ -18,7 +18,7 @@
                         <TextBlock Text="Reimu's NetSeal 是一个帮助你自动管理拨号网络连接的 Windows 桌面应用" />
                     </StackPanel>
                 </Grid>
-                
+
                 <ScrollViewer HorizontalScrollBarVisibility="Auto">
                     <StackPanel Orientation="Horizontal" Spacing="24" Padding="0, 12">
                         <Button x:Name="GoToStatusPageButton" Height="180" Width="180" Click="GoToStatusPageButton_Click">
