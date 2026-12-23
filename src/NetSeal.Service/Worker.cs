@@ -167,6 +167,7 @@ public class Worker : BackgroundService
                     catch (CredentialsInvalidError ex)
                     {
                         SetPoll(false, false, ex);
+                        await settings.HasRasCredentials.SetValueAsync(false, stoppingToken);
                     }
                     catch (Exception ex)
                     {
