@@ -7,7 +7,7 @@
 		<Version>$(MajorVersion).$(MinorVersion).$(PatchVersion)</Version>
 		<VersionPrefix>$(Version)</VersionPrefix>
 
-		<InformationalVersion Condition="'$(InformationalVersion)' == ''">$(Version)</InformationalVersion>
+		<InformationalVersion Condition="'$(InformationalVersion)' == ''">$(Version)-Dev Build</InformationalVersion>
 
 		<FileVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion)</FileVersion>
 		<AssemblyVersion>$(MajorVersion).$(MinorVersion).$(PatchVersion)</AssemblyVersion>
