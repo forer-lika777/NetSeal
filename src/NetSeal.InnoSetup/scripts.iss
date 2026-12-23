@@ -56,7 +56,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 ; 注册并启动服务
-Filename: "{sys}\sc.exe"; Parameters: "create NetSeal binPath= ""{app}\NetSeal.Service.exe"" start= auto DisplayName= ""NetSeal"""; Flags: runhidden
+Filename: "{sys}\sc.exe"; Parameters: "create NetSeal binPath= ""{app}\NetSeal.Service.exe"" start= auto DisplayName= ""Reimu's NetSeal Service"""; Flags: runhidden
+Filename: "{sys}\sc.exe"; Parameters: "description NetSeal ""Reimu's NetSeal 用于管理 PPPoe 连接的 Windows 后台服务。"""; Flags: runhidden
 Filename: "{sys}\sc.exe"; Parameters: "start NetSeal"; Flags: runhidden
 ; 可选启动 UI
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#DoubleAmp(MyAppName)}}"; Flags: nowait postinstall skipifsilent
