@@ -332,12 +332,12 @@ public class PipeServer : BackgroundService
         try
         {
             logger.LogInformation("收到用户连接请求");
-            var response = await worker.ConnectRequest(ct).ConfigureAwait(false);
+            IpcResponse response = await worker.ConnectRequest(ct).ConfigureAwait(false);
 
             if (logger.IsEnabled(LogLevel.Information))
                 logger.LogInformation("连接请求完成，结果: Success={Success}", response.Success);
 
-            return IpcResponse.SerializeOk();
+            return JsonSerializer.Serialize<IpcResponse>(response, IpcResponseJsonContext.Default.IpcResponse);
         }
         catch (Exception ex)
         {
