@@ -17,7 +17,7 @@ using System.Threading.Tasks;
 
 namespace NetSeal.WinUI.ViewModels;
 
-public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshingStateMessage>, IRecipient<ModifyCredentialsMessage>
+public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshingStateMessage>, IRecipient<CredentialsModifiedMessage>
 {
     private readonly INetworkSettings settings;
     private readonly IUiDispatcher dispatcher;
@@ -47,7 +47,7 @@ public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshi
         coreManager.NetworkStateChanged += CoreManager_NetworkStateChanged;
         coreManager.Register();
         StrongReferenceMessenger.Default.Register<KeepRefreshingStateMessage>(this);
-        StrongReferenceMessenger.Default.Register<ModifyCredentialsMessage>(this);
+        StrongReferenceMessenger.Default.Register<CredentialsModifiedMessage>(this);
     }
 
     private async void CoreManager_NetworkStateChanged(object? sender, EventArgs e)
@@ -80,7 +80,7 @@ public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshi
         }
     }
 
-    public void Receive(ModifyCredentialsMessage message)
+    public void Receive(CredentialsModifiedMessage message)
     {
         HasRasCredentials = message.HasCredentials;
     }

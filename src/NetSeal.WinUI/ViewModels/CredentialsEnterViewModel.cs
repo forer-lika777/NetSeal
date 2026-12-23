@@ -115,7 +115,7 @@ public partial class CredentialsEnterViewModel : ObservableObject
 
             await PipeClient.SendCommandAsync(JsonSerializer.Serialize(request, IpcRequestJsonContext.Default.IpcRequest));
 
-            StrongReferenceMessenger.Default.Send<ModifyCredentialsMessage>(new ModifyCredentialsMessage(true));
+            StrongReferenceMessenger.Default.Send<CredentialsModifiedMessage>(new CredentialsModifiedMessage(true));
         }
         catch (OperationCanceledException)
         {
