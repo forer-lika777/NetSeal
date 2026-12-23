@@ -8,9 +8,46 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <ScrollViewer>
-        <StackPanel Margin="50, 60">
-            <TextBlock Text="欢迎来到 NetSeal" FontSize="30"/>
-        </StackPanel>
-    </ScrollViewer>
+    <Grid>
+        <ScrollViewer Grid.Row="1" Padding="0, 64, 0, 0">
+            <StackPanel Spacing="48" Padding="48, 0, 24, 64">
+                <Grid>
+                    <StackPanel Spacing="24">
+                        <TextBlock Text="Reimu's NetSeal" FontWeight="SemiBold" FontSize="36" />
+                        <Rectangle HorizontalAlignment="Left" Fill="{ThemeResource TextFillColorPrimary}" Width="100" Height="1"/>
+                        <TextBlock Text="Reimu's NetSeal 是一个帮助你自动管理拨号网络连接的 Windows 桌面应用" />
+                    </StackPanel>
+                </Grid>
+                
+                <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                    <StackPanel Orientation="Horizontal" Spacing="24" Padding="0, 12">
+                        <Button x:Name="GoToStatusPageButton" Height="180" Width="180" Click="GoToStatusPageButton_Click">
+                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                                <FontIcon Glyph="&#xE839;" FontSize="28"/>
+                                <TextBlock Text="网络状态管理"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ModifyCredentialsButton" Height="180" Width="180" Click="ModifyCredentialsButton_Click">
+                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                                <FontIcon Glyph="&#xE8D7;" FontSize="28"/>
+                                <TextBlock Text="更改认证凭据"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="OpenLogFolderButton" Height="180" Width="180" Click="OpenLogFolderButton_Click">
+                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                                <FontIcon Glyph="&#xE838;" FontSize="28"/>
+                                <TextBlock Text="打开日志文件夹"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="OpenProjectDocumentButton" Height="180" Width="180" Click="OpenProjectDocumentButton_Click">
+                            <StackPanel Margin="0, 16, 0, 0" Spacing="16">
+                                <FontIcon Glyph="&#xF000;" FontSize="28"/>
+                                <TextBlock Text="项目文档"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </Page>

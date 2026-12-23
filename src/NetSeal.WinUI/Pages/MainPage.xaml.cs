@@ -15,7 +15,7 @@ public sealed partial class MainPage : Page, IRecipient<ModifyEnableBackground>
     {
         InitializeComponent();
         NavigationView.MenuItems.Add(new NavigationViewItem { Content = "开始", Icon = new SymbolIcon(Symbol.Home), Tag = "home" });
-        NavigationView.MenuItems.Add(new NavigationViewItem { Content = "状态", Icon = new FontIcon { Glyph = "\uE968" }, Tag = "status" });
+        NavigationView.MenuItems.Add(new NavigationViewItem { Content = "状态", Icon = new FontIcon { Glyph = "\uE839" }, Tag = "status" });
         NavigationView.Tag = CurrentTag;
         NavigationView.SelectedItem = NavigationView.MenuItems[0];
         Navigate("home");
@@ -59,7 +59,7 @@ public sealed partial class MainPage : Page, IRecipient<ModifyEnableBackground>
         }
     }
 
-    private void Navigate(string tag)
+    public void Navigate(string tag)
     {
         if (CurrentTag == tag)
             return;
@@ -68,15 +68,18 @@ public sealed partial class MainPage : Page, IRecipient<ModifyEnableBackground>
 
         if (tag == "home")
         {
-            MainFrame.Navigate(typeof(HomePage), null, new DrillInNavigationTransitionInfo());
+            MainFrame.Navigate(typeof(HomePage), null, new EntranceNavigationTransitionInfo());
+            NavigationView.SelectedItem = NavigationView.MenuItems[0];
         }
         else if (tag == "status")
         {
-            MainFrame.Navigate(typeof(StatusPage), null, new DrillInNavigationTransitionInfo());
+            MainFrame.Navigate(typeof(StatusPage), null, new EntranceNavigationTransitionInfo());
+            NavigationView.SelectedItem = NavigationView.MenuItems[1];
         }
         else if (tag == "settings")
         {
-            MainFrame.Navigate(typeof(SettingsPage), null, new DrillInNavigationTransitionInfo());
+            MainFrame.Navigate(typeof(SettingsPage), null, new EntranceNavigationTransitionInfo());
+            NavigationView.SelectedItem = NavigationView.SettingsItem;
         }
     }
 

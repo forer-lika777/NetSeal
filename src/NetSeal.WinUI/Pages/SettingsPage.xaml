@@ -15,9 +15,9 @@
             <RowDefinition Height="96"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Margin="32, 44, 0, 0" Text="设置" FontSize="32"/>
-        <ScrollViewer Grid.Row="1" Padding="0, 16">
-            <StackPanel Spacing="16" Padding="24, 0, 24, 64">
+        <TextBlock Grid.Row="0" Margin="24, 44, 0, 0" Text="设置" FontSize="32"/>
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="36" Padding="24, 8, 24, 64">
                 <win:StackPanel.ChildrenTransitions>
                     <TransitionCollection>
                         <win:RepositionThemeTransition IsStaggeringEnabled="False"/>
