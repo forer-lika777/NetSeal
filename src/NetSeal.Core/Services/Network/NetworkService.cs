@@ -115,7 +115,7 @@ public partial class NetworkService : INetworkService
             throw new COMException(nameof(pUnkObj));
 
         var networkListManager = (INetworkListManager)pUnkObj;
-        networkListManager.GetNetworks(NLM_ENUM_NETWORK.NLM_ENUM_NETWORK_CONNECTED, out IEnumNetworks networks);
+        networkListManager.GetNetworks(NLM_ENUM_NETWORK.NLM_ENUM_NETWORK_ALL, out IEnumNetworks networks);
 
         if (networks == null)
             return result;
