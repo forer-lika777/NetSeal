@@ -110,7 +110,9 @@ public partial class StatusPageModel : ObservableObject, IRecipient<KeepRefreshi
     {
         try
         {
-            while (true)
+            ResetCts(ref keepRefreshStateCts);
+
+            while (true && (!keepRefreshStateCts?.IsCancellationRequested ?? false))
             {
                 using var timeoutCts = new CancellationTokenSource(5000);
 
